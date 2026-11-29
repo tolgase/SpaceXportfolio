@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 
+import { SOCIALS } from "@/constants";
+
 // Canonical deployed URL — used for metadata (sitemap.xml, robots.txt, and
 // any absolute links Next.js needs to generate) rather than hardcoding the
 // domain in multiple files.
@@ -78,4 +80,20 @@ export const siteConfig: Metadata = {
     name: "Haroun Bayoudh",
     url: "https://github.com/tolgase",
   },
+} as const;
+
+// Schema.org structured data (JSON-LD), rendered as a <script> tag in the
+// root layout. Search engines use this to understand the page describes a
+// specific person rather than guessing from prose — it's what lets a
+// result show Haroun's name, role and profile links directly (e.g. in
+// Google's rich results / Knowledge Graph) instead of just the page title.
+export const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Haroun Bayoudh",
+  url: SITE_URL,
+  image: `${SITE_URL}${socialPreviewImage.url}`,
+  jobTitle: "Senior Full Stack Developer",
+  description,
+  sameAs: SOCIALS.map((social) => social.link),
 } as const;

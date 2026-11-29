@@ -9,7 +9,7 @@ import { ScrollCompanion } from "@/components/main/scroll-companion";
 import { ScrollProgress } from "@/components/main/scroll-progress";
 import { StarsCanvas } from "@/components/main/star-background";
 import { WhatsAppButton } from "@/components/main/whatsapp-button";
-import { siteConfig } from "@/config";
+import { personJsonLd, siteConfig } from "@/config";
 import { HeroThemeProvider } from "@/lib/hero-theme-context";
 import { MotionProvider } from "@/lib/motion-provider";
 import { cn } from "@/lib/utils";
@@ -33,6 +33,15 @@ export default function RootLayout({ children }: PropsWithChildren) {
           inter.className
         )}
       >
+        {/* Schema.org Person structured data — lets search engines
+            attribute this page to Haroun specifically (name, role, profile
+            links) instead of inferring it from prose, which is what can
+            surface a richer result in Google search / the Knowledge
+            Graph. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--accent-solid)] focus:px-4 focus:py-2 focus:text-white focus:shadow-lg"

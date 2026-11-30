@@ -64,7 +64,12 @@ export const HashTool = () => {
             if (hash) setHash("");
           }}
           onKeyDown={(event) => {
-            if (event.key === "Enter") handleHash();
+            // Skip the Enter that confirms an IME composition (typing
+            // Japanese/Chinese/Korean, etc.) — see the same fix on the AI
+            // chat widget's input for the full rationale.
+            if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+              handleHash();
+            }
           }}
           placeholder="Type or paste text to hash..."
           aria-label="Text to hash"

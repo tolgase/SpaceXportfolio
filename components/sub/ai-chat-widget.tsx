@@ -215,7 +215,14 @@ export const AiChatWidget = () => {
               maxLength={MAX_INPUT_LENGTH}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === "Enter") handleSend();
+                // Skip the Enter that confirms an IME composition (typing
+                // Japanese/Chinese/Korean, etc.) — that keystroke is meant
+                // to finalize the character being composed, not submit the
+                // message. event.key is still "Enter" in that case, so
+                // isComposing is what tells the two apart.
+                if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                  handleSend();
+                }
               }}
               placeholder="Ask about AI for your business..."
               disabled={isLoading}

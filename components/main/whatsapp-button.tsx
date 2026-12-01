@@ -3,16 +3,16 @@
 import { motion } from "framer-motion";
 import { FaWhatsapp } from "react-icons/fa";
 
-import { WHATSAPP_NUMBER } from "@/constants";
+import { getWhatsAppHref } from "@/lib/whatsapp";
 
 export const WhatsAppButton = () => {
-  if (!WHATSAPP_NUMBER) {
+  const href = getWhatsAppHref(
+    "Hi Haroun, I found your portfolio and would like to get in touch."
+  );
+
+  if (!href) {
     return null;
   }
-
-  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hi Haroun, I found your portfolio and would like to get in touch."
-  )}`;
 
   return (
     <motion.a

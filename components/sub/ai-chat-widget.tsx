@@ -6,7 +6,7 @@ import { BsRobot } from "react-icons/bs";
 import { IoSend } from "react-icons/io5";
 import { useInView } from "react-intersection-observer";
 
-import { WHATSAPP_NUMBER } from "@/constants";
+import { getWhatsAppHref } from "@/lib/whatsapp";
 
 type ChatMessage = {
   role: "user" | "assistant";
@@ -30,11 +30,9 @@ const SUGGESTED_QUESTIONS = [
   "What's his experience with PHP and Laravel?",
 ] as const;
 
-const whatsappHref = WHATSAPP_NUMBER
-  ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      "Hi Haroun, I chatted with your AI assistant and would like to talk about my project."
-    )}`
-  : undefined;
+const whatsappHref = getWhatsAppHref(
+  "Hi Haroun, I chatted with your AI assistant and would like to talk about my project."
+);
 
 // A real, backend-connected chat widget (calls /api/chat, which holds the
 // Groq API key server-side). Limited to a handful of free messages per

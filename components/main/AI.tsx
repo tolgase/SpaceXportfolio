@@ -19,8 +19,8 @@ import {
 } from "react-icons/si";
 
 import { AiChatWidget } from "@/components/sub/ai-chat-widget";
-import { WHATSAPP_NUMBER } from "@/constants";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
+import { getWhatsAppHref } from "@/lib/whatsapp";
 
 const AI_TOOLS = [
   { icon: SiOpenai, label: "OpenAI" },
@@ -84,11 +84,9 @@ export const AI = () => {
   const headingOpacity = useTransform(headingProgress, [0, 1], [0, 1]);
   const headingYAnim = useTransform(headingProgress, [0, 1], [-60, 0]);
 
-  const whatsappHref = WHATSAPP_NUMBER
-    ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        "Hi Haroun, I'd like to talk about automating my business with AI."
-      )}`
-    : undefined;
+  const whatsappHref = getWhatsAppHref(
+    "Hi Haroun, I'd like to talk about automating my business with AI."
+  );
 
   return (
     <section

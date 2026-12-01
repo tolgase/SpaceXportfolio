@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { WHATSAPP_NUMBER } from "@/constants";
 import { getAllExperienceSlugs, getExperienceDetail } from "@/lib/experience";
+import { getWhatsAppHref } from "@/lib/whatsapp";
 
 type PageProps = {
   params: { slug: string };
@@ -30,6 +30,10 @@ export default function ExperienceDetailPage({ params }: PageProps) {
   if (!detail) {
     notFound();
   }
+
+  const whatsappHref = getWhatsAppHref(
+    `Hi Haroun, I saw your ${detail.heading} experience and would like to discuss a similar project.`
+  );
 
   return (
     <main id="main-content" className="w-full pt-[130px] sm:pt-[150px] pb-24 px-4 min-h-screen">
@@ -87,11 +91,9 @@ export default function ExperienceDetailPage({ params }: PageProps) {
           ))}
         </div>
 
-        {WHATSAPP_NUMBER && (
+        {whatsappHref && (
           <a
-            href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-              `Hi Haroun, I saw your ${detail.heading} experience and would like to discuss a similar project.`
-            )}`}
+            href={whatsappHref}
             target="_blank"
             rel="noreferrer noopener"
             className="button-primary mt-4 py-2 px-6 rounded-lg text-center text-white cursor-pointer transition w-fit"

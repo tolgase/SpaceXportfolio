@@ -19,11 +19,23 @@ type NewsItem = { title: string; link: string; pubDate: string };
 function decodeEntities(value: string) {
   return value
     .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
+    // Feed titles regularly carry numeric character references for curly
+    // quotes, en/em dashes, ellipses, etc. (e.g. "&#8217;", "&#x2019;") —
+    // the previous code only special-cased the apostrophe ("&#39;"/"&#0?39;"),
+    // so every other numeric entity rendered as literal text like "&#8217;"
+    // instead of the character it represents. Decode both decimal and hex
+    // numeric references generically instead of enumerating cases.
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) =>
+      String.fromCodePoint(parseInt(hex, 16))
+    )
+    .replace(/&#(\d+);/g, (_, dec: string) =>
+      String.fromCodePoint(parseInt(dec, 10))
+    )
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&quot;/g, '"')
-    .replace(/&#0?39;/g, "'")
+    .replace(/&apos;/g, "'")
     .trim();
 }
 

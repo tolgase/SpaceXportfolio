@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * Copies text to the clipboard and tracks a short-lived "copied" flag that
@@ -11,6 +11,14 @@ import { useCallback, useRef, useState } from "react";
 export function useCopyToClipboard(resetDelayMs = 1500) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Clear any pending reset timeout on unmount so it doesn't fire
+  // setCopied() after this component (or its owning tool/modal) is gone.
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    };
+  }, []);
 
   const copy = useCallback(
     async (text: string) => {
@@ -28,7 +36,10 @@ export function useCopyToClipboard(resetDelayMs = 1500) {
     [resetDelayMs]
   );
 
-  const reset = useCallback(() => setCopied(false), []);
+  const reset = useCallback(() => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+    setCopied(false);
+  }, []);
 
   return { copied, copy, reset };
 }

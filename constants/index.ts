@@ -560,7 +560,14 @@ export const FOOTER_DATA = [
       {
         name: "Hire Me",
         icon: null,
-        link: `https://wa.me/${WHATSAPP_NUMBER}`,
+        // Every other WhatsApp entry point on the site (the floating
+        // button, the AI chat widget, each experience page) opens the
+        // chat with a friendly prefilled message — this one previously
+        // built the bare wa.me URL with no `text` param, so it opened an
+        // empty compose box instead.
+        link: `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          "Hi Haroun, I'd like to talk about hiring you for a project."
+        )}`,
       },
       {
         name: "Learn About Me",

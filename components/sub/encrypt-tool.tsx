@@ -156,6 +156,15 @@ export const EncryptTool = () => {
             if (output) setOutput("");
             if (error) setError("");
           }}
+          onKeyDown={(event) => {
+            // Enter runs the tool, same as the hashing tool's input and the
+            // AI chat widget's — skip the Enter that merely confirms an IME
+            // composition (typing Japanese/Chinese/Korean, etc.) so it
+            // doesn't also submit.
+            if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+              handleRun();
+            }
+          }}
           placeholder="Passphrase"
           aria-label="Passphrase"
           // Not a login field, so don't let the browser offer to save or

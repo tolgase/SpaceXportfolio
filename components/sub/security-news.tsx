@@ -70,6 +70,10 @@ export const SecurityNews = () => {
           >
             <span className="text-sm text-gray-300 leading-snug line-clamp-2 group-hover:text-[var(--accent-solid)] transition">
               {item.title}
+              {/* Each headline opens the source article in a new tab; a
+                  screen reader user tabbing through this list otherwise has
+                  no way to know that before activating the link. */}
+              <span className="sr-only"> (opens in new tab)</span>
             </span>
             {formatDate(item.pubDate) && (
               <span className="shrink-0 text-[10px] text-gray-500 mt-0.5 whitespace-nowrap">

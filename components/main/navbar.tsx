@@ -4,20 +4,32 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/solid";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ThemeToggle } from "@/components/main/theme-toggle";
 import { LINKS, NAV_LINKS, SOCIALS } from "@/constants";
 
 export const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   // Keyboard users expect Escape to dismiss an open disclosure menu like
   // this one — only listen while it's actually open.
   useEffect(() => {
     if (!isOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape") {
+        setIsOpen(false);
+        // The menu's links live inside an AnimatePresence block and
+        // unmount on close — if focus was on one of them (as it would be
+        // for a keyboard user who'd tabbed into the open menu), the
+        // browser drops focus to <body> once its element disappears,
+        // silently bouncing the user back to the top of the page. Send
+        // focus back to the button that opened the menu, per the standard
+        // disclosure-menu pattern (WAI-ARIA APG: Esc moves focus to the
+        // button).
+        menuButtonRef.current?.focus();
+      }
     };
     document.addEventListener("keydown", handleKeyDown);
     return () => document.removeEventListener("keydown", handleKeyDown);
@@ -114,6 +126,7 @@ export const Navbar = () => {
         <div className="lg:hidden flex items-center gap-2">
           <ThemeToggle />
           <button
+            ref={menuButtonRef}
             type="button"
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Close menu" : "Open menu"}

@@ -45,10 +45,14 @@ export default function ExperiencePage() {
             >
               ← Back to home
             </Link>
+            {/* This button says "Download CV" (matching the identical one
+                in the hero), but without the `download` attribute the
+                browser just navigated to the PDF in a new tab and
+                previewed it inline instead of actually downloading it —
+                same fix as the hero's CV link. */}
             <a
               href={CV_FILE_PATH}
-              target="_blank"
-              rel="noreferrer noopener"
+              download
               className="button-primary py-2 px-5 rounded-lg text-center text-sm text-white cursor-pointer transition"
             >
               Download CV

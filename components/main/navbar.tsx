@@ -102,6 +102,10 @@ export const Navbar = () => {
               className="cursor-pointer hover:text-[var(--accent-solid)] transition whitespace-nowrap"
             >
               Source Code
+              {/* Visible text alone doesn't tell a screen reader user this
+                  link opens a new tab — same gap already closed for the
+                  security-news headlines. */}
+              <span className="sr-only"> (opens in new tab)</span>
             </Link>
           </div>
         </div>
@@ -113,7 +117,11 @@ export const Navbar = () => {
               target="_blank"
               rel="noreferrer noopener"
               key={name}
-              aria-label={name}
+              // These are icon-only links: aria-label fully defines the
+              // accessible name, so a sr-only child span (the fix used
+              // elsewhere on the site) would be ignored here — the
+              // "opens in new tab" notice has to live in the label itself.
+              aria-label={`${name} (opens in new tab)`}
               className="cursor-pointer"
             >
               <Icon className="h-6 w-6 text-white" />
@@ -171,6 +179,7 @@ export const Navbar = () => {
                 className="cursor-pointer hover:text-[var(--accent-solid)] transition"
               >
                 Source Code
+                <span className="sr-only"> (opens in new tab)</span>
               </Link>
             </div>
 
@@ -181,7 +190,7 @@ export const Navbar = () => {
                   target="_blank"
                   rel="noreferrer noopener"
                   key={name}
-                  aria-label={name}
+                  aria-label={`${name} (opens in new tab)`}
                   className="cursor-pointer"
                 >
                   <Icon className="h-6 w-6 text-white" />

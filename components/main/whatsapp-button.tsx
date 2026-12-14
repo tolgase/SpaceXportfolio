@@ -19,7 +19,10 @@ export const WhatsAppButton = () => {
       href={href}
       target="_blank"
       rel="noreferrer noopener"
-      aria-label="Chat on WhatsApp"
+      // Icon-only link: aria-label is this element's whole accessible name,
+      // so the "opens in new tab" notice has to live in the label itself
+      // (same reasoning as the navbar's social icons).
+      aria-label="Chat on WhatsApp (opens in new tab)"
       initial={{ opacity: 0, scale: 0.6 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.4, delay: 1 }}

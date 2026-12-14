@@ -234,6 +234,18 @@ export const BACKEND_SKILL: SkillDatum[] = [
     height: 70,
   },
   {
+    skill_name: "WordPress",
+    icon: SiWordpress,
+    width: 70,
+    height: 70,
+  },
+  {
+    skill_name: "Stripe",
+    image: "stripe.png",
+    width: 70,
+    height: 70,
+  },
+  {
     skill_name: "Graphql",
     image: "graphql.png",
     width: 80,

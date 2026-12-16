@@ -71,7 +71,13 @@ export const Navbar = () => {
             width={64}
             height={64}
             draggable={false}
-            className="cursor-pointer hover:animate-slowspin w-[40px] h-[40px] sm:w-[52px] sm:h-[52px] lg:w-[64px] lg:h-[64px]"
+            // logo.png is a 206x256 portrait mark, not a square — forcing it
+            // into this square box with no object-fit let the browser's
+            // default ("fill") stretch it non-uniformly, visibly squashing
+            // the monogram wider and shorter than the real artwork. Same
+            // object-contain fix already used for the project cards'
+            // non-square thumbnails.
+            className="cursor-pointer hover:animate-slowspin object-contain w-[40px] h-[40px] sm:w-[52px] sm:h-[52px] lg:w-[64px] lg:h-[64px]"
           />
           <div
             className="font-bold ml-[10px] hidden md:block text-gray-300"

@@ -14,14 +14,7 @@ import {
 } from "@/constants";
 import { useReducedMotion } from "@/lib/use-reduced-motion";
 
-// Each group renders in its own row, in display order. SKILL_DATA (the
-// original, pre-grouping list in constants/index.ts) is deliberately left
-// out here: 11 of its 13 entries duplicate ones already shown below —
-// HTML, CSS, JavaScript, Tailwind CSS, React, Redux, React Query,
-// TypeScript and Next.js 14 from FRONTEND_SKILL, plus Node.js and MongoDB
-// from BACKEND_SKILL — so this section used to render the same icon twice,
-// once per row. Its two genuinely unique entries (WordPress, Stripe) now
-// live in BACKEND_SKILL instead.
+// Each group renders in its own row, in display order.
 const SKILL_GROUPS = [FRONTEND_SKILL, BACKEND_SKILL, FULLSTACK_SKILL, OTHER_SKILL];
 
 export const Skills = () => {

@@ -194,7 +194,10 @@ export const AI = () => {
           rel="noreferrer noopener"
           className="button-primary mt-8 py-2 px-6 rounded-lg text-center text-white cursor-pointer transition"
         >
+          {/* WhatsApp link always opens in a new tab; announce that like the
+              other external links on the site do. */}
           Let&apos;s automate your business
+          <span className="sr-only"> (opens in new tab)</span>
         </a>
       )}
     </section>

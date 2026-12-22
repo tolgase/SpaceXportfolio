@@ -33,6 +33,12 @@ export const Footer = () => {
                   >
                     {Icon && <Icon />}
                     <span className="text-[15px] ml-[6px]">{name}</span>
+                    {/* Same "opens in new tab" notice already given to the
+                        navbar's and security-news' external links — this
+                        column list had been missed. */}
+                    {isExternal && (
+                      <span className="sr-only"> (opens in new tab)</span>
+                    )}
                   </Link>
                 );
               })}

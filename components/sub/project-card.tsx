@@ -55,6 +55,10 @@ export const ProjectCard = ({
             {description}
           </p>
         </div>
+
+        {/* Matches the "opens in new tab" notice already given to other
+            external links on the site (navbar, footer, security news). */}
+        {isExternal && <span className="sr-only"> (opens in new tab)</span>}
       </Link>
     </motion.div>
   );

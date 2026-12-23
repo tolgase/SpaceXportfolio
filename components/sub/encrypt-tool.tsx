@@ -215,7 +215,7 @@ export const EncryptTool = () => {
         <button
           type="button"
           onClick={handleCopy}
-          aria-label={`Copy ${mode === "encrypt" ? "encrypted" : "decrypted"} output to clipboard`}
+          aria-label={`${mode === "encrypt" ? "Encrypted" : "Decrypted"} output: ${output}. Press to copy to clipboard.`}
           className="relative z-[5] text-left text-xs text-gray-400 break-all rounded-lg border border-[var(--accent-border)] bg-white/5 px-3 py-2 hover:text-gray-200 transition"
         >
           {output}

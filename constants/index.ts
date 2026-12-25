@@ -72,12 +72,6 @@ export const FRONTEND_SKILL: SkillDatum[] = [
     height: 80,
   },
   {
-    skill_name: "PHP",
-    icon: SiPhp,
-    width: 80,
-    height: 80,
-  },
-  {
     skill_name: "React",
     image: "react.png",
     width: 80,
@@ -110,6 +104,12 @@ export const FRONTEND_SKILL: SkillDatum[] = [
 ];
 
 export const BACKEND_SKILL: SkillDatum[] = [
+  {
+    skill_name: "PHP",
+    icon: SiPhp,
+    width: 80,
+    height: 80,
+  },
   {
     skill_name: "Node.js",
     image: "node.png",

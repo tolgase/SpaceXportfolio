@@ -201,6 +201,10 @@ export const AiChatWidget = () => {
                 className="button-primary py-2 px-4 rounded-lg text-center text-sm text-white cursor-pointer transition"
               >
                 Continue on WhatsApp
+                {/* Same "opens in new tab" notice already given to the
+                    site's other external links (footer, navbar, project
+                    cards, security news) — this one had been missed. */}
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
             )}
           </div>
@@ -249,6 +253,7 @@ export const AiChatWidget = () => {
                 className="text-[var(--accent-solid)] hover:underline"
               >
                 message Haroun directly
+                <span className="sr-only"> (opens in new tab)</span>
               </a>
             ) : (
               "contact Haroun directly"

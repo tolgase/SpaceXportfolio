@@ -145,6 +145,12 @@ export const Navbar = () => {
             onClick={() => setIsOpen((prev) => !prev)}
             aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
+            // Pairs this disclosure button with the panel it opens, per the
+            // standard WAI-ARIA disclosure pattern — aria-expanded alone
+            // tells assistive tech *that* something toggled, aria-controls
+            // tells it *which* element did, so it can be announced/navigated
+            // to directly instead of only inferred from DOM order.
+            aria-controls="mobile-nav-menu"
             className="inline-flex items-center justify-center rounded-full p-2 text-gray-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-solid)]"
           >
             {isOpen ? (
@@ -160,6 +166,7 @@ export const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-nav-menu"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -12 }}

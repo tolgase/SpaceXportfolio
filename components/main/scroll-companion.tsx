@@ -487,9 +487,15 @@ export const ScrollCompanion = () => {
               rather than a prop dangling off the character. Level starts
               low and fills as the visitor scrolls; the ring's fill color
               sweeps red-to-green with it, while the label itself stays a
-              crisp, always-legible green. */}
+              crisp, always-legible green. Purely decorative (its "14%"
+              text is only ever updated imperatively via gaugeTextRef, never
+              through anything a screen reader would announce), so it's
+              hidden from the accessibility tree — same treatment already
+              given to the signal-pulse and plasma-shield effects right
+              above it, which this one had been missed alongside. */}
           <div
             ref={gaugeRingRef}
+            aria-hidden
             className={cn(
               "absolute bottom-[6%] right-[2%] flex items-center justify-center rounded-full shadow-lg ring-2 ring-[#0a0e2a] transition-transform duration-300",
               justEntered && "scale-[1.18]"
@@ -513,10 +519,13 @@ export const ScrollCompanion = () => {
           </div>
 
           {/* Reward beat: a fresh tank briefly docks in whenever a new
-              section is entered. */}
+              section is entered. Decorative only (nothing clickable, no
+              text content) — hidden from the accessibility tree like the
+              O2 gauge above and the signal-pulse/plasma-shield effects. */}
           <AnimatePresence>
             {justEntered && (
               <motion.div
+                aria-hidden
                 initial={{ opacity: 0, scale: 0.4, y: 8 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.5 }}

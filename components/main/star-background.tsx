@@ -48,12 +48,27 @@ export const StarBackground = (props: PointsProps) => {
   );
 };
 
-export const StarsCanvas = () => (
-  <div className="w-full h-auto fixed inset-0 -z-10">
-    <Canvas camera={{ position: [0, 0, 1] }}>
-      <Suspense fallback={null}>
-        <StarBackground />
-      </Suspense>
-    </Canvas>
-  </div>
-);
+export const StarsCanvas = () => {
+  // The starfield's own rotation already stops once the OS has
+  // "prefers-reduced-motion: reduce" set (see the useFrame guard above),
+  // but react-three-fiber's default frameloop="always" still re-renders
+  // this full-viewport WebGL canvas on every animation frame regardless —
+  // continuous GPU/CPU work for a scene that never actually changes in
+  // that state. Switching to frameloop="demand" renders it once and then
+  // sits idle, since nothing here ever calls invalidate() to request
+  // another frame.
+  const reducedMotion = useReducedMotion();
+
+  return (
+    <div className="w-full h-auto fixed inset-0 -z-10">
+      <Canvas
+        camera={{ position: [0, 0, 1] }}
+        frameloop={reducedMotion ? "demand" : "always"}
+      >
+        <Suspense fallback={null}>
+          <StarBackground />
+        </Suspense>
+      </Canvas>
+    </div>
+  );
+};

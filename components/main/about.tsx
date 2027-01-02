@@ -3,6 +3,8 @@
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 
+import { useReducedMotion } from "@/lib/use-reduced-motion";
+
 const STATS = [
   { label: "Years commercial experience", value: "12+" },
   { label: "Projects & clients", value: "25+" },
@@ -32,6 +34,14 @@ export const About = () => {
   const paragraphY = useTransform(scrollYProgress, [0, 1], ["22px", "-22px"]);
   const statsY = useTransform(scrollYProgress, [0, 1], ["12px", "-12px"]);
   const chipsY = useTransform(scrollYProgress, [0, 1], ["6px", "-6px"]);
+  // These are plain scroll-linked transforms, not framer-motion
+  // animate/transition props, so MotionConfig's reducedMotion="user"
+  // (motion-provider.tsx) never reaches them — same gap already closed
+  // for the starfield's rotation and the hero/skills/encryption/AI
+  // sections' background videos. Pin every layer to its resting
+  // position for reduced-motion visitors instead of letting the page
+  // continuously translate them as they scroll.
+  const reducedMotion = useReducedMotion();
 
   return (
     <section
@@ -49,7 +59,7 @@ export const About = () => {
         <h2 className="Welcome-text text-[13px]">About Me</h2>
       </motion.div>
 
-      <motion.div style={{ y: headingY }}>
+      <motion.div style={{ y: reducedMotion ? 0 : headingY }}>
         <motion.h2
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -61,7 +71,7 @@ export const About = () => {
         </motion.h2>
       </motion.div>
 
-      <motion.div style={{ y: paragraphY }}>
+      <motion.div style={{ y: reducedMotion ? 0 : paragraphY }}>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -84,7 +94,7 @@ export const About = () => {
         </motion.p>
       </motion.div>
 
-      <motion.div style={{ y: statsY }} className="w-full max-w-4xl">
+      <motion.div style={{ y: reducedMotion ? 0 : statsY }} className="w-full max-w-4xl">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -109,7 +119,7 @@ export const About = () => {
         </motion.div>
       </motion.div>
 
-      <motion.div style={{ y: chipsY }}>
+      <motion.div style={{ y: reducedMotion ? 0 : chipsY }}>
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}

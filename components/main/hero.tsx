@@ -39,6 +39,12 @@ export const Hero = () => {
   // Foreground content drifts a little and fades as it leaves the viewport.
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+  // bgY/contentY are plain scroll-linked transforms, not framer-motion
+  // animate/transition props, so MotionConfig's reducedMotion="user"
+  // (motion-provider.tsx) never reaches them — same gap already closed
+  // above for this section's own background video. Pin both to their
+  // resting position for reduced-motion visitors instead of letting the
+  // page continuously translate them as they scroll.
 
   return (
     <div
@@ -46,7 +52,7 @@ export const Hero = () => {
       id="hero"
       className="relative flex flex-col h-full w-full overflow-hidden"
     >
-      <motion.div style={{ y: bgY }} className="absolute inset-0 h-full w-full">
+      <motion.div style={{ y: reducedMotion ? "0%" : bgY }} className="absolute inset-0 h-full w-full">
         {isDay ? (
           <video
             key="sun"
@@ -90,7 +96,7 @@ export const Hero = () => {
         )}
       </motion.div>
 
-      <motion.div style={{ y: contentY, opacity: contentOpacity }}>
+      <motion.div style={{ y: reducedMotion ? "0%" : contentY, opacity: contentOpacity }}>
         <HeroContent />
       </motion.div>
     </div>

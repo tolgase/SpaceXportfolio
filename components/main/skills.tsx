@@ -44,6 +44,10 @@ export const Skills = () => {
 
   // Background layer drifts slower than the foreground skill icons.
   const bgY = useTransform(scrollYProgress, [0, 1], ["-18%", "18%"]);
+  // bgY is a plain scroll-linked transform, not a framer-motion
+  // animate/transition prop, so reducedMotion above only stops this
+  // video's own playback, not the parallax translation of the layer
+  // it sits in — pin it to its resting position too.
 
   return (
     <section
@@ -76,7 +80,7 @@ export const Skills = () => {
 
       <div className="w-full h-full absolute">
         <motion.div
-          style={{ y: bgY }}
+          style={{ y: reducedMotion ? "0%" : bgY }}
           className="w-full h-full z-[-10] opacity-30 absolute flex items-center justify-center bg-cover"
         >
           <video

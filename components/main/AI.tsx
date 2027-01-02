@@ -73,6 +73,10 @@ export const AI = () => {
 
   // Background video drifts slower than the page scroll for depth.
   const bgY = useTransform(scrollYProgress, [0, 1], ["-14%", "14%"]);
+  // Plain scroll-linked transform, not a framer-motion animate/transition
+  // prop, so reducedMotion above only stops this section's video from
+  // playing, not the parallax translation of the layer it sits in — pin
+  // it to its resting position too.
 
   // Heading reveal is driven directly by scroll progress (rather than
   // whileInView) so it reliably fades/slides in as it crosses the viewport,
@@ -83,6 +87,9 @@ export const AI = () => {
   });
   const headingOpacity = useTransform(headingProgress, [0, 1], [0, 1]);
   const headingYAnim = useTransform(headingProgress, [0, 1], [-60, 0]);
+  // Same gap as bgY above: pin the heading's slide-in offset (not its
+  // fade, which is a simple opacity change, not motion) for
+  // reduced-motion visitors.
 
   const whatsappHref = getWhatsAppHref(
     "Hi Haroun, I'd like to talk about automating my business with AI."
@@ -95,7 +102,7 @@ export const AI = () => {
       className="relative flex flex-col items-center justify-center overflow-hidden py-16 sm:py-24 px-4"
     >
       <motion.div
-        style={{ y: bgY }}
+        style={{ y: reducedMotion ? "0%" : bgY }}
         className="absolute inset-0 -z-20 flex items-start justify-center opacity-25"
       >
         <video
@@ -119,7 +126,7 @@ export const AI = () => {
             This one didn't — screen-reader users jumping section-to-section
             by heading landed with no label here. */}
         <motion.h2
-          style={{ opacity: headingOpacity, y: headingYAnim }}
+          style={{ opacity: headingOpacity, y: reducedMotion ? 0 : headingYAnim }}
           className="text-2xl sm:text-3xl lg:text-[40px] font-medium text-center text-gray-200"
         >
           Artificial{" "}

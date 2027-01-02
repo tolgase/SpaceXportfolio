@@ -39,6 +39,11 @@ export const Encryption = () => {
   // Background video drifts slower than the foreground content for depth.
   const bgY = useTransform(scrollYProgress, [0, 1], ["-14%", "14%"]);
   const contentY = useTransform(scrollYProgress, [0, 1], ["24px", "-24px"]);
+  // Both are plain scroll-linked transforms, not framer-motion
+  // animate/transition props, so reducedMotion above only stops this
+  // section's video from playing, not the parallax translation of the
+  // layers it and the content sit in — pin those to their resting
+  // position too.
 
   // Heading reveal is driven directly by scroll progress (rather than
   // whileInView) so it reliably fades/slides in as it crosses the viewport,
@@ -49,6 +54,9 @@ export const Encryption = () => {
   });
   const headingOpacity = useTransform(headingProgress, [0, 1], [0, 1]);
   const headingYAnim = useTransform(headingProgress, [0, 1], [-60, 0]);
+  // Same gap as bgY/contentY above: pin the heading's slide-in offset
+  // (not its fade, which is a simple opacity change, not motion) for
+  // reduced-motion visitors.
 
   return (
     <div
@@ -60,7 +68,7 @@ export const Encryption = () => {
           security-toolkit grid below it — so every liquid-glass card here,
           not just the "Encryption" pill, is actually refracting live
           footage rather than the plain starfield. */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0 -z-20">
+      <motion.div style={{ y: reducedMotion ? "0%" : bgY }} className="absolute inset-0 -z-20">
         <video
           ref={bgVideoRef}
           loop
@@ -82,7 +90,7 @@ export const Encryption = () => {
 
       <div className="flex flex-row relative items-center justify-center min-h-screen w-full h-full px-4">
         <motion.div
-          style={{ y: contentY }}
+          style={{ y: reducedMotion ? "0px" : contentY }}
           className="absolute inset-0 z-10 flex flex-row items-center justify-center"
         >
           <div
@@ -90,7 +98,7 @@ export const Encryption = () => {
             className="absolute w-full max-w-md sm:max-w-xl h-auto top-4 sm:top-0 z-[5] px-4"
           >
             <motion.div
-              style={{ opacity: headingOpacity, y: headingYAnim }}
+              style={{ opacity: headingOpacity, y: reducedMotion ? 0 : headingYAnim }}
               className="text-2xl sm:text-3xl lg:text-[40px] font-medium text-center text-gray-200"
             >
               Performance{" "}
